@@ -119,6 +119,12 @@ function init(canvas) {
       // baking sudah normal, card (map) tetap envelop full mesh
       inner.add(card);
     }
+    /* debug: foto memenuhi kartu? */
+    console.log("lanyard3d: foto size =", photoTex.image?.naturalWidth, "x", photoTex.image?.naturalHeight);
+    if (card) {
+      const uv = card.geometry.attributes.uv;
+      console.log("lanyard3d: UV point =", uv.array.length / uv.itemSize, "vertices");
+    }
     const metalMat = materials.metal
       ? materials.metal.clone()
       : new THREE.MeshStandardMaterial({ color: 0x9a9a9a, metalness: 1, roughness: 0.3 });
@@ -138,11 +144,6 @@ function init(canvas) {
     const fb = wrap.parentElement.querySelector(".card-fallback");
     if (fb) fb.style.display = "none";
   }).catch(err => console.warn("lanyard3d: gagal muat aset", err));
-    console.log("lanyard3d: aset loaded. Photo size:", photoTex.image?.naturalWidth, "x", photoTex.image?.naturalHeight);
-    if (card) {
-      const uv = card.geometry.attributes.uv;
-      console.log("lanyard3d: card UV count", uv.array.length / uv.itemSize, "points");
-    }
 
   /* --- drag --- */
   const ray = new THREE.Raycaster();
