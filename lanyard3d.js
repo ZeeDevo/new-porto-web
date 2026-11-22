@@ -85,6 +85,9 @@ function init(canvas) {
       }
     });
     photoTex.anisotropy = 16;
+    photoTex.wrapS = photoTex.wrapT = THREE.RepeatWrapping;
+    photoTex.repeat.set(1, 1);
+    photoTex.offset.set(0, 0);
     bandTex.wrapS = bandTex.wrapT = THREE.RepeatWrapping;
     bandTex.repeat.set(-4, 1);
     bandMat.map = bandTex;
