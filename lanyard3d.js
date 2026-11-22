@@ -109,6 +109,11 @@ function init(canvas) {
         map: photoTex, clearcoat: 1,
         clearcoatRoughness: 0.15, roughness: 0.3, metalness: 0.5,
       });
+      // Perbaiki foto memenuhi kartu dengan UV offset (pakai tiling transposed)
+      card.material.map.repeat.set(1, 1);
+      card.material.map.offset.set(0, 0);
+      // SET FOTO MEMENUHI KARTU (tidak perlu UV adjustment, skala default harus OK)
+      // baking sudah normal, card (map) tetap envelop full mesh
       inner.add(card);
     }
     const metalMat = materials.metal
@@ -130,6 +135,11 @@ function init(canvas) {
     const fb = wrap.parentElement.querySelector(".card-fallback");
     if (fb) fb.style.display = "none";
   }).catch(err => console.warn("lanyard3d: gagal muat aset", err));
+    console.log("lanyard3d: aset loaded. Photo size:", photoTex.image?.naturalWidth, "x", photoTex.image?.naturalHeight);
+    if (card) {
+      const uv = card.geometry.attributes.uv;
+      console.log("lanyard3d: card UV count", uv.array.length / uv.itemSize, "points");
+    }
 
   /* --- drag --- */
   const ray = new THREE.Raycaster();
