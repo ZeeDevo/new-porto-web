@@ -940,6 +940,13 @@ body::after{
   .kicker{text-shadow:0 1px 6px rgba(0,0,0,.7)}
   .hero-title span:not(.accent){text-shadow:0 2px 8px rgba(0,0,0,.85)}
   .hero-band{display:none}
+  /* mobile sempit: teks dulu, kartu 3D di bawahnya (tak menutupi teks) */
+  .hero{padding-bottom:0}
+  .card-stage{
+    position:relative;right:auto;top:auto;
+    width:min(320px,86vw);height:min(420px,52svh);
+    margin:1.5rem auto 0;
+  }
   .panel-deco{opacity:.5}
   .deco-circle{width:4rem;height:4rem;font-size:1.4rem;right:4%;bottom:4%}
   .deco-type{top:10%}

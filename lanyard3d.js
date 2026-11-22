@@ -34,8 +34,9 @@ function init(canvas) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(25, 1, 0.1, 100);
-  camera.position.set(0, 0, 13);
+  const CAM_Z = 10, FOV = 25;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+  camera.position.set(0, 0, CAM_Z);
 
   /* environment lembut (pengganti Lightformer drei) */
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -50,7 +51,6 @@ function init(canvas) {
   const CARD_SCALE = 3.0;                            // tinggi kartu world ~3.0
   const CARD_W = 0.716, CARD_H = 0.968;              // ukuran kartu (pra-scale, hasil bake)
   const CARD_BOTTOM = 1.175;                          // jarak origin(clip) ke dasar kartu (pra-scale)
-  const CAM_Z = 13, FOV = 25;
 
   /* --- rantai joint (verlet 3D), semua world-space --- */
   const ANCHOR = new THREE.Vector3(0, 2.85, 0);      // pangkal tali; di-update di layout()
@@ -69,7 +69,8 @@ function init(canvas) {
   /* inner: geser GLB (kini world-baked) supaya puncak clip jatuh di origin lokal */
   const inner = new THREE.Group();
   inner.position.set(0.1741, -1.1979, -0.4368);
-  inner.rotation.z = Math.PI; // rotasi 180° kartu
+  /* ponytail: GLB sudah orientasi benar (clip di atas, y=1.198). Geser saja ke origin.
+     rotasi π dulu salah — bikin card muncul terbalik & terlempar ke kanan. */
   cardGroup.add(inner);
   scene.add(cardGroup);
 
