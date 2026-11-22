@@ -38,6 +38,11 @@
     <section id="home" class="panel hero">
       <div class="hero-bg"></div>
       <div class="speedlines"></div>
+      <span class="blob hero-blob" aria-hidden="true"></span>
+      <span class="blob hero-blob b2" aria-hidden="true"></span>
+      <span class="slash hero-slash-x" aria-hidden="true"></span>
+      <span class="hero-bolt" aria-hidden="true"></span>
+      <span class="hero-bolt b2" aria-hidden="true"></span>
       <span class="hero-stamp" aria-hidden="true">01 // SELF</span>
       <span class="hero-slash" aria-hidden="true"></span>
       <span class="hero-band" aria-hidden="true"></span>
@@ -63,33 +68,13 @@
         </div>
       </div>
 
-      <div class="card-stage" data-rev>
-        <div class="lanyard" aria-hidden="true">
-          <span class="lanyard-strap left"></span>
-          <span class="lanyard-strap right"></span>
-          <span class="lanyard-clip"></span>
+      <div class="card-stage" id="cardStage">
+        <div class="card-canvas-wrap">
+          <canvas id="lanyardCanvas" aria-label="Kartu profil 3D, tarik untuk mengayun"></canvas>
         </div>
-        <div class="hero-card" id="heroCard" tabindex="0" role="button" aria-label="Kartu profil, klik untuk membalik">
-          <div class="card-face card-front">
-            <div class="card-tag">CARD 01 · ARCANA</div>
-            <div class="card-img">
-              <img src="assets/me.jpeg" alt="Foto profil">
-              <span class="card-shine" aria-hidden="true"></span>
-            </div>
-            <div class="card-foot">THE FOOL</div>
-            <span class="card-hint">KLIK ▸</span>
-          </div>
-          <div class="card-face card-back">
-            <div class="card-tag">PROFIL // HAIRIL</div>
-            <ul class="card-stats">
-              <li><span>NAMA</span><b>HAIRIL</b></li>
-              <li><span>STATUS</span><b>MAHASISWA</b></li>
-              <li><span>KAMPUS</span><b>UNIV. COKROAMINOTO PALOPO</b></li>
-              <li><span>ROLE</span><b>DEV / DESIGN</b></li>
-            </ul>
-            <div class="card-foot">TAKE YOUR HEART</div>
-          </div>
-        </div>
+        <span class="card-fallback" aria-hidden="true">
+          <img src="assets/me.jpeg" alt="Foto profil">
+        </span>
       </div>
     </section>
 
@@ -103,14 +88,16 @@
 
     <!-- ===== ABOUT ===== -->
     <section id="about" class="panel">
+      <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-circle" aria-hidden="true">ME</span>
       <header class="sec-head">
         <span class="sec-num">02</span>
+        <span class="sec-bolt" aria-hidden="true"></span>
         <h2>ABOUT ME</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
-      <div class="about-grid">
-        <div class="dialogue-box" data-rev>
+      <div class="about-grid sec-body">
+        <div class="dialogue-box sheet about-sheet" data-rev>
           <div class="speaker">PHANTOM</div>
           <p>
             Hai! Aku Hairil As Saputra, mahasiswa Universitas Cokroaminoto Palopo.
@@ -124,7 +111,7 @@
           </p>
           <div class="dialogue-next">▼</div>
         </div>
-        <ul class="stat-list">
+        <ul class="stat-list about-sheet" data-rev>
           <li data-rev><span>NAMA</span><b>Hairil As Saputra</b></li>
           <li data-rev><span>PERAN</span><b>Developer / Desainer</b></li>
           <li data-rev><span>KAMPUS</span><b>Univ. Cokroaminoto Palopo</b></li>
@@ -136,9 +123,11 @@
 
     <!-- ===== SKILLS ===== -->
     <section id="skills" class="panel">
+      <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-type" aria-hidden="true">ABILITY</span>
       <header class="sec-head">
         <span class="sec-num">03</span>
+        <span class="sec-bolt" aria-hidden="true"></span>
         <h2>SKILLS</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
@@ -172,39 +161,43 @@
 
     <!-- ===== WORKS ===== -->
     <section id="works" class="panel">
+      <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-cross" aria-hidden="true">///</span>
       <header class="sec-head">
         <span class="sec-num">04</span>
+        <span class="sec-bolt" aria-hidden="true"></span>
         <h2>WORKS</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
       <div class="work-grid">
-        <article class="work" data-rev>
-          <div class="work-thumb"><img src="assets/works/iot-kampus.svg" alt="Visual Web Platform Kampus IoT" loading="lazy"><span>01</span></div>
-          <h3>Web Platform Kampus IoT</h3>
-          <p>Platform manajemen kampus berbasis IoT: pantau ruang, perangkat, dan akses dari satu dashboard.</p>
-          <div class="work-tags"><span>IoT</span><span>Dashboard</span><span>Web</span></div>
-        </article>
-        <article class="work" data-rev>
-          <div class="work-thumb"><img src="assets/works/preloved-app.svg" alt="Visual Preloved App" loading="lazy"><span>02</span></div>
-          <h3>Preloved App</h3>
-          <p>Aplikasi jual-beli barang bekas: pasang iklan, chat penjual, dan transaksi aman.</p>
-          <div class="work-tags"><span>App</span><span>Marketplace</span><span>UI/UX</span></div>
-        </article>
-        <article class="work" data-rev>
-          <div class="work-thumb"><img src="assets/works/erp-woodcraft.svg" alt="Visual ERP Woodcraft Furniture" loading="lazy"><span>03</span></div>
-          <h3>ERP Woodcraft Furniture</h3>
-          <p>Sistem ERP untuk produsen furnitur kayu: stok bahan, produksi, dan pesanan terintegrasi.</p>
-          <div class="work-tags"><span>ERP</span><span>Produksi</span><span>Inventory</span></div>
-        </article>
+        <a class="work" data-rev href="https://zeedevo.github.io/PartTime/" target="_blank" rel="noopener">
+          <div class="work-thumb"><img src="assets/works/parttime.png" alt="Pencari Part Time — prototipe responsif" loading="lazy"><span>01</span></div>
+          <h3>Pencari Part Time</h3>
+          <p>Aplikasi pencari kerja part-time untuk mahasiswa: cari lowongan, kategori, dan lamar langsung dari ponsel.</p>
+          <div class="work-tags"><span>Prototipe</span><span>Mobile</span><span>UI/UX</span></div>
+        </a>
+        <a class="work" data-rev href="https://zeedevo.github.io/Pencari-kost/" target="_blank" rel="noopener">
+          <div class="work-thumb"><img src="assets/works/kost.png" alt="KostPutri — pencari kost aesthetic" loading="lazy"><span>02</span></div>
+          <h3>KostPutri</h3>
+          <p>Platform pencari kost aesthetic: siswa cari kamar, pemilik kelola properti lewat dashboard owner.</p>
+          <div class="work-tags"><span>Web</span><span>Marketplace</span><span>Multi-role</span></div>
+        </a>
+        <a class="work" data-rev href="https://erp-sederhana-gilt.vercel.app/" target="_blank" rel="noopener">
+          <div class="work-thumb"><img src="assets/works/erp.png" alt="WoodCraft ERP — sistem manufaktur furniture" loading="lazy"><span>03</span></div>
+          <h3>WoodCraft ERP</h3>
+          <p>Sistem ERP manufaktur furniture: peran pemilik, admin, gudang, penjualan, dan keuangan dalam satu alur.</p>
+          <div class="work-tags"><span>ERP</span><span>Dashboard</span><span>Multi-role</span></div>
+        </a>
       </div>
     </section>
 
     <!-- ===== VISUAL / GRAPHIC DESIGN ===== -->
     <section id="visual" class="panel">
+      <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-type" aria-hidden="true">VISUAL</span>
       <header class="sec-head">
         <span class="sec-num">05</span>
+        <span class="sec-bolt" aria-hidden="true"></span>
         <h2>GRAPHIC DESIGN</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
@@ -224,26 +217,28 @@
           <img src="assets/poster/luwu_poster.png" alt="Poster Luwu" loading="lazy">
           <span class="poster-bar">02 · BUDAYA</span>
         </button>
-        <button class="poster-card" data-poster="assets/poster/poster_dewi.png"
-                data-title="Dewi" data-tag="Poster · Karakter"
-                data-desc="Poster karakter dengan komposisi dinamis. Fokus pada sosok, gestur, dan aksen warna sebagai titik perhatian."
-                data-year="2025">
-          <img src="assets/poster/poster_dewi.png" alt="Poster Dewi" loading="lazy">
-          <span class="poster-bar">03 · KARAKTER</span>
+        <button class="poster-card" data-poster="assets/poster/waisak.png"
+                data-title="Waisak" data-tag="Poster · Perayaan"
+                data-desc="Poster perayaan Waisak. Komposisi tenang dengan aksen cahaya, menyampaikan makna damai dan kebersamaan umat Buddha."
+                data-year="2024">
+          <img src="assets/poster/waisak.png" alt="Poster Waisak" loading="lazy">
+          <span class="poster-bar">03 · WAISAK</span>
         </button>
       </div>
     </section>
 
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="panel">
+      <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-circle" aria-hidden="true">05</span>
       <header class="sec-head">
         <span class="sec-num">06</span>
+        <span class="sec-bolt" aria-hidden="true"></span>
         <h2>CONTACT</h2>
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
-      <div class="contact-grid">
-        <div class="dialogue-box wide" data-rev>
+      <div class="contact-grid sec-body">
+        <div class="dialogue-box wide sheet" data-rev>
           <div class="speaker">CALLING CARD</div>
           <p>Punya proyek atau sekadar mau ngobrol? Kirim pesan.</p>
           <div class="contact-links">
@@ -292,6 +287,15 @@
     </div>
   </div>
 
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/"
+    }
+  }
+  </script>
   <script src="script.js"></script>
+  <script type="module" src="lanyard3d.js"></script>
 </body>
 </html>

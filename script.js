@@ -11,45 +11,8 @@
     }, 1500);
   });
 
-  /* ---------- HERO CARD: 3D tilt + shine + flip ---------- */
-  (function () {
-    var stage = document.querySelector(".card-stage");
-    var card = document.getElementById("heroCard");
-    if (!stage || !card) return;
-    var front = card.querySelector(".card-front img");
-    var MAX = 12; /* deg tilt */
+  /* ---------- HERO CARD 3D: lihat lanyard3d.js (three.js + kartu.glb) ---------- */
 
-    /* tilt mengikuti kursor */
-    function move(e) {
-      if (card.classList.contains("flip")) return;
-      var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width;
-      var py = (e.clientY - r.top) / r.height;
-      var rx = (0.5 - py) * MAX * 2;
-      var ry = (px - 0.5) * MAX * 2;
-      card.style.transform =
-        "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) scale(1.04)";
-      if (front) front.style.transform = "scale(1.06) translate(" +
-        (ry * 0.4).toFixed(1) + "px," + (-rx * 0.4).toFixed(1) + "px)";
-    }
-    function reset() {
-      if (card.classList.contains("flip")) return;
-      card.style.transform = "";
-      if (front) front.style.transform = "";
-    }
-    function flip() {
-      card.style.transform = ""; /* inline tilt menang atas class .flip kalau tidak dibersihkan */
-      if (front) front.style.transform = "";
-      card.classList.toggle("flip");
-    }
-
-    stage.addEventListener("mousemove", move);
-    stage.addEventListener("mouseleave", reset);
-    card.addEventListener("click", flip);
-    card.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
-    });
-  })();
 
   /* ---------- REVEAL on scroll ---------- */
   var reveal = new IntersectionObserver(function (entries) {

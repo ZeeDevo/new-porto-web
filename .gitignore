@@ -10,3 +10,8 @@ desktop.ini
 
 # sementara
 diag.js
+
+# screenshot kerja / QA (bukan aset situs)
+_compare/
+bug/
+ref/

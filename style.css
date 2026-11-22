@@ -3,11 +3,16 @@
    warna: merah menyala, hitam, putih
    ========================================================= */
 :root{
-  --red:#e60012;
-  --red-dark:#a8000d;
-  --black:#0a0a0a;
+  /* P5X dari screenshot ref: merah murni #f00000, paper #000, panel putih #f0f0f0. */
+  --red:#f00000;
+  --red-hot:#ff2a1f;
+  --red-dark:#9c0000;
+  --black:#000000;
+  --black-2:#0a0a0a;
   --ink:#141414;
-  --white:#f5f5f5;
+  --white:#ffffff;
+  --paper:#f0f0f0;   /* panel konten putih */
+  --panel-edge:#000; /* outline tebal panel */
   --gray:#8a8a8a;
   --slant:14px;
   --display:"Teko","Archivo Narrow",Impact,sans-serif;
@@ -164,7 +169,7 @@ body::after{
 .hero-bg{
   position:absolute;inset:0;
   background:
-    radial-gradient(circle at 80% 20%,rgba(230,0,18,.35),transparent 50%),
+    radial-gradient(circle at 80% 20%,rgba(240,0,0,.35),transparent 50%),
     linear-gradient(120deg,#0a0a0a 40%,#1a0505 100%);
   z-index:-2;
 }
@@ -240,71 +245,26 @@ body::after{
 }
 .btn-ghost:hover{background:#fff;color:var(--black)}
 
-/* hero card — interactive: 3D tilt + flip */
+/* hero card — 3D WebGL (three.js): tali + kartu.glb, drag bebas seluruh layar.
+   Canvas full-viewport, fixed, pointer-events:none (drag ditangani listener window),
+   jadi tak ada "kotak" pembatas dan tali bisa masuk dari tepi atas layar. */
 .card-stage{
-  position:absolute;right:clamp(4.5rem,11vw,12rem);top:50%;
-  transform:translateY(-54%);
-  width:clamp(230px,22vw,310px);
-  perspective:1400px;
-  z-index:3;
-  padding-top:40px; /* ruang buat clip, card turun pas ke bawahnya */
+  position:fixed;inset:0;
+  z-index:40;
+  pointer-events:none;
 }
-/* lanyard: dua tali dari ujung atas, card tergantung */
-.lanyard{
-  position:absolute;left:0;right:0;top:40px;height:0;z-index:0;pointer-events:none;
+.card-canvas-wrap{position:absolute;inset:0;pointer-events:none}
+#lanyardCanvas{
+  display:block;width:100%;height:100%;
+  touch-action:none;pointer-events:none;
 }
-.lanyard-strap{
-  position:absolute;top:0;
-  width:22px;height:120vh;
-  background:repeating-linear-gradient(45deg,var(--red) 0 6px,#0a0a0a 6px 12px);
-  border-left:2px solid #fff;border-right:2px solid #fff;
-  box-shadow:3px 0 0 rgba(0,0,0,.5);
-  transform-origin:50% 100%;
+/* fallback foto kalau WebGL/GLB gagal dimuat */
+.card-fallback{
+  position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);
+  width:min(260px,26vw);aspect-ratio:3/4.3;border-radius:10px;overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.6);opacity:.95;
 }
-.lanyard-strap.left{left:calc(50% - 11px);transform:translateY(-120vh) rotate(7deg)}
-.lanyard-strap.right{left:calc(50% - 11px);transform:translateY(-120vh) rotate(-7deg)}
-.lanyard-clip{
-  position:absolute;left:50%;top:-30px;transform:translateX(-50%);
-  width:58px;height:30px;background:linear-gradient(180deg,#ececec,#9a9a9a);
-  clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);
-  box-shadow:0 3px 0 rgba(0,0,0,.55);
-  z-index:2;
-}
-.lanyard-clip::before{
-  content:"";position:absolute;left:50%;top:4px;transform:translateX(-50%);
-  width:22px;height:10px;border:2px solid #6f6f6f;border-top:none;
-  border-radius:0 0 8px 8px;background:#dcdcdc;
-}
-.lanyard-clip::after{
-  content:"";position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);
-  width:30px;height:8px;background:var(--red);
-  clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);
-  box-shadow:0 2px 0 rgba(0,0,0,.5);
-}
-/* lubang card, tepat di bawah clip */
-.hero-card::before{
-  content:"";position:absolute;left:50%;top:3px;transform:translateX(-50%);
-  width:12px;height:12px;border-radius:50%;
-  background:var(--black);box-shadow:0 0 0 2px #b5b5b5,0 0 0 4px rgba(0,0,0,.5);
-  z-index:3;pointer-events:none;
-}
-.hero-card{
-  position:relative;
-  width:100%;
-  aspect-ratio:3/4.3;
-  transform-style:preserve-3d;
-  perspective:1000px;
-  z-index:1;
-  cursor:pointer;
-  transition:transform .3s ease-out;
-}
-.hero-card.flip{transform:rotateY(180deg);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
-.card-stage:hover .hero-card:not(.flip){transition:transform .12s ease-out}
-.hero-card:focus-visible{outline:3px solid var(--red);outline-offset:6px}
-@keyframes sway{from{transform:translateY(-120vh) rotate(5.2deg)}to{transform:translateY(-120vh) rotate(8.8deg)}}
-@keyframes swayR{from{transform:translateY(-120vh) rotate(-8.8deg)}to{transform:translateY(-120vh) rotate(-5.2deg)}}
-.lanyard-strap.left{animation:sway 4.5s ease-in-out infinite alternate}
-.lanyard-strap.right{animation:swayR 4.5s ease-in-out infinite alternate}
+.card-fallback img{width:100%;height:100%;object-fit:cover;display:block}
 .panel.hero{overflow:visible}
 @media(prefers-reduced-motion:reduce){
   .lanyard-strap.left,.lanyard-strap.right{animation:none}
@@ -415,9 +375,9 @@ body::after{
 }
 .sec-rule{height:3px;flex:1;max-width:220px;background:var(--red);transform:skewX(-18deg);margin-left:.5rem}
 .panel-deco{position:absolute;pointer-events:none;user-select:none;font-family:var(--display);font-weight:700;line-height:.8;z-index:0}
-.deco-circle{right:8%;bottom:6%;width:6rem;height:6rem;border:3px solid rgba(230,0,18,.35);border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.16);font-size:2rem;transform:rotate(-16deg)}
+.deco-circle{right:8%;bottom:6%;width:6rem;height:6rem;border:3px solid rgba(240,0,0,.35);border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.16);font-size:2rem;transform:rotate(-16deg)}
 .deco-type{right:7%;top:18%;font-size:clamp(4rem,12vw,10rem);color:rgba(255,255,255,.035);letter-spacing:-.06em;transform:rotate(-12deg)}
-.deco-cross{right:10%;bottom:7%;font-size:clamp(6rem,17vw,13rem);color:rgba(230,0,18,.12);transform:rotate(-15deg)}
+.deco-cross{right:10%;bottom:7%;font-size:clamp(6rem,17vw,13rem);color:rgba(240,0,0,.12);transform:rotate(-15deg)}
 .sec-num{
   font-family:var(--display);font-weight:500;
   font-size:1.6rem;line-height:1;color:#fff;
@@ -633,7 +593,7 @@ body::after{
 .pv-deco{
   position:absolute;right:-.5rem;bottom:-1.5rem;
   font-family:var(--display);font-weight:700;font-size:7rem;line-height:.7;
-  color:transparent;-webkit-text-stroke:2px rgba(230,0,18,.45);
+  color:transparent;-webkit-text-stroke:2px rgba(240,0,0,.45);
   transform:rotate(-12deg);pointer-events:none;
 }
 
@@ -650,6 +610,9 @@ body::after{
   transition:.18s;
 }
 .contact-links a:hover{color:var(--red);padding-left:1.15rem}
+/* teks kontak di dalam panel putih: pakai ink hitam supaya terbaca */
+.sheet .contact-links a{color:#111}
+.sheet .contact-links a:hover{color:var(--red)}
 
 .c-form{display:flex;flex-direction:column;gap:.7rem}
 .c-form input,.c-form textarea{
@@ -661,7 +624,7 @@ body::after{
 }
 .c-form input:focus,.c-form textarea:focus{
   outline:none;border-color:var(--red);
-  box-shadow:6px 6px 0 rgba(230,0,18,.3);
+  box-shadow:6px 6px 0 rgba(240,0,0,.3);
 }
 .c-form ::placeholder{color:#666}
 .c-form .btn{align-self:flex-start}
@@ -686,13 +649,13 @@ body::after{
 /* sapuan merah diagonal di belakang hero */
 .hero-band{
   position:absolute;left:-5%;right:-5%;top:60%;height:64px;z-index:-1;
-  background:linear-gradient(90deg,transparent,rgba(230,0,18,.9) 18%,rgba(230,0,18,.9) 82%,transparent);
+  background:linear-gradient(90deg,transparent,rgba(240,0,0,.9) 18%,rgba(240,0,0,.9) 82%,transparent);
   transform:skewY(-8deg);opacity:.3;pointer-events:none;
 }
 /* bayangan diagonal tipis di setiap section */
 .panel:not(.hero)::after{
   content:"";position:absolute;right:0;top:0;width:32%;height:100%;
-  background:linear-gradient(115deg,transparent 62%,rgba(230,0,18,.06) 62%);
+  background:linear-gradient(115deg,transparent 62%,rgba(240,0,0,.06) 62%);
   pointer-events:none;
 }
 /* ticker merah berjalan */
@@ -719,7 +682,7 @@ body::after{
 .sec-head h2:hover{text-shadow:-3px 0 0 var(--red),3px 0 0 #fff}
 .work-thumb::after{
   content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s;
-  background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(230,0,18,.35) 14px 16px);
+  background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(240,0,0,.35) 14px 16px);
   pointer-events:none;
 }
 .work:hover .work-thumb::after{opacity:1}
@@ -751,13 +714,172 @@ body::after{
   #wipe.go{animation:none;transform:translateX(130%) skewX(-18deg)}
 }
 
+/* ---------- P5X: KILAT / CORETAN MERAH (lightning) ---------- */
+/* SVG petir dipakai ulang sebagai mask; warna ikut --red */
+.bolt, .hero-bolt, .sec-bolt{
+  position:absolute;pointer-events:none;z-index:1;
+  width:var(--bw,120px);height:var(--bh,220px);
+  background:var(--red);
+  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120'><path d='M34 0 12 58h16L18 120l30-64H32z'/></svg>") no-repeat center/contain;
+          mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120'><path d='M34 0 12 58h16L18 120l30-64H32z'/></svg>") no-repeat center/contain;
+  filter:drop-shadow(0 0 14px rgba(240,0,0,.55));
+  opacity:.9;
+}
+/* kilat hero: di belakang judul */
+.hero-bolt{top:8%;right:clamp(2rem,6vw,8rem);--bw:clamp(90px,10vw,150px);--bh:clamp(170px,20vw,270px);transform:rotate(12deg)}
+.hero-bolt.b2{top:auto;bottom:6%;right:auto;left:clamp(2rem,18vw,20rem);--bw:60px;--bh:110px;transform:rotate(-16deg);opacity:.55}
+/* coretan petir kecil di samping heading section */
+.sec-bolt{--bw:38px;--bh:74px;left:-3.2rem;top:-.4rem;transform:rotate(-10deg)}
+@media(max-width:900px){.sec-bolt{left:-2.2rem;--bw:30px;--bh:58px}}
+@media(max-width:560px){.hero-bolt.b2,.sec-bolt{display:none}}
+
+/* judul: potongan tipe bergaya ransom note (P5X) */
+.hero-title span:nth-child(1){letter-spacing:.01em}
+.hero-title .accent{
+  display:inline-block;
+  background:var(--red);color:#fff;
+  padding:0 .18em .04em;
+  transform:skewX(-8deg) rotate(-1.2deg);
+  text-shadow:5px 5px 0 #000, 6px 6px 0 #fff;
+  box-shadow:8px 8px 0 rgba(255,255,255,.9);
+}
+
+/* garis diagonal merah pemisah section (P5X wrap_line) */
+.panel:not(.hero)::before{
+  border-top:2px solid var(--red);
+  box-shadow:0 6px 0 -4px #fff;
+}
+
+/* kilat pada hover kartu & tombol: sapuan coretan merah */
+.work:hover,.poster-card:hover{
+  box-shadow:11px 11px 0 var(--red), -3px -3px 0 #fff;
+}
+
+/* tag chip/judul: tepi sticker ganda */
+.chip,.work-tags span,.pv-tag,.card-tag{
+  box-shadow:2px 2px 0 #000;
+}
+
+/* ticker: garis putih tipis atas-bawah */
+.ticker{border-block:3px solid #000;box-shadow:inset 0 2px 0 #fff, inset 0 -2px 0 #fff}
+
+/* =========================================================
+   P5X REF — panel putih beroutline + blob/slash merah
+   DNA dari screenshot ref/: merah #f00000, panel #f0f0f0,
+   outline hitam tebal, blob kuas organik di sudut.
+   ========================================================= */
+
+/* ---------- BLOB / SPLASH MERAH ORGANIK ---------- */
+/* bentuk kuas tak beraturan, dipakai sebagai latar section */
+.blob{
+  position:absolute;pointer-events:none;z-index:0;
+  background:var(--red);
+  /* tepi tak beraturan menyerupai sapuan kuas */
+  clip-path:polygon(
+    6% 12%, 22% 2%, 44% 8%, 62% 1%, 82% 10%, 97% 26%,
+    92% 46%, 100% 64%, 88% 82%, 66% 94%, 44% 88%,
+    24% 98%, 8% 84%, 2% 62%, 10% 40%, 1% 24%
+  );
+  opacity:.9;
+}
+/* slash diagonal merah — pita miring tajam (pemisah/aksen) */
+.slash{
+  position:absolute;pointer-events:none;z-index:0;
+  background:var(--red);
+  transform:skewX(-24deg);
+  box-shadow:8px 0 0 #fff;
+}
+
+/* blob hero — splash besar kanan-atas seperti ref character page */
+.hero-blob{
+  top:-14%;right:-6%;
+  width:clamp(220px,34vw,520px);height:clamp(220px,34vw,520px);
+  transform:rotate(14deg);
+  z-index:0;
+}
+/* blob kedua kecil kiri-bawah */
+.hero-blob.b2{
+  top:auto;bottom:-10%;right:auto;left:-8%;
+  width:clamp(150px,20vw,300px);height:clamp(150px,20vw,300px);
+  transform:rotate(-18deg);opacity:.85;
+}
+/* slash besar di belakang judul hero */
+.hero-slash-x{
+  top:12%;right:clamp(6rem,20vw,22rem);
+  width:14px;height:52%;
+  opacity:.9;z-index:0;
+}
+
+/* ---------- PANEL PUTIH (kunci P5X web) ---------- */
+.sheet{
+  background:var(--paper);
+  color:var(--black);
+  border:4px solid var(--panel-edge);
+  box-shadow:12px 12px 0 var(--red);
+  padding:clamp(1.1rem,2.4vw,2rem);
+  position:relative;
+  z-index:2;
+}
+.sheet::before{ /* potongan sudut miring khas P5X */
+  content:"";position:absolute;top:-4px;right:-4px;
+  width:42px;height:42px;background:var(--red);
+  clip-path:polygon(100% 0,100% 100%,0 0);
+}
+.sheet p{color:#111;line-height:1.6}
+.sheet strong{color:var(--red);font-weight:800}
+
+/* wrapper section: blob + sheet bertumpuk */
+.sec-body{position:relative;z-index:3}
+/* grid konten selalu di atas blob */
+.work-grid,.poster-grid,.skill-grid{padding:0;position:relative;z-index:3}
+.blob-sec{
+  top:-6%;right:-3%;
+  width:clamp(150px,17vw,280px);height:clamp(150px,17vw,280px);
+  transform:rotate(12deg);opacity:.85;
+}
+.panel:nth-child(even) .blob-sec{right:auto;left:-3%;transform:rotate(-12deg)}
+
+/* about: pakai panel putih */
+.about-sheet .dialogue-box{
+  background:transparent;border:none;box-shadow:none;clip-path:none;padding:0;
+}
+.about-sheet .speaker{
+  position:static;display:inline-block;margin-bottom:.7rem;
+}
+.dialogue-box p{color:#111}
+
+/* stat list in panel: garis hitam, teks hitam */
+.about-sheet .stat-list li{
+  background:var(--paper);border-left:5px solid var(--red);
+  box-shadow:inset 0 -2px 0 #d8d8d8;
+}
+.about-sheet .stat-list li span{color:#555}
+.about-sheet .stat-list li b{color:var(--black)}
+
+/* works/poster: kartu putih dengan outline hitam (naikkan kontras) */
+.work,.poster-card{
+  background:var(--paper);
+  border:4px solid var(--panel-edge);
+  border-top:6px solid var(--red);
+  color:var(--black);
+}
+.work h3,.work p{color:var(--black)}
+.work p{color:#333}
+.work-thumb{border:3px solid var(--panel-edge);background:#111}
+.work-thumb span{-webkit-text-stroke:2px var(--black)}
+
+/* ticker: pita merah penuh seperti ref news bar */
+.ticker{box-shadow:none}
+
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
   :root{--content-left:clamp(4.5rem,11vw,6rem);--content-right:clamp(1rem,4vw,2rem)}
+  /* mobile: kartu in-flow dalam hero (bukan fixed full-viewport) supaya tak menutupi teks */
   .card-stage{
-    position:relative;right:auto;top:auto;transform:none;z-index:0;
-    margin:5rem auto 0;width:240px;padding-top:34px;
+    position:relative;inset:auto;width:min(320px,86vw);height:62vh;min-height:420px;
+    margin:3rem auto 0;
   }
+  .card-canvas-wrap{position:absolute;inset:0}
   .panel.hero{overflow-x:clip}
   .hero-inner{max-width:100%}
   .hero-slash{right:6%;bottom:8%;height:26%}
@@ -789,7 +911,6 @@ body::after{
   .tab.active{border-top-color:#fff}
   .panel{padding:4rem 1.2rem 6rem;min-height:auto}
   .hero{padding:4rem 1.2rem 7rem}
-  .card-stage{margin-top:6.5rem}
   #tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
   .tab,.tab.active,.tab:hover{padding:0 !important;min-width:0;justify-content:center;font-size:.55rem;letter-spacing:0}
   .tab span{letter-spacing:0;transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -798,6 +919,16 @@ body::after{
   /* judul lebih kecil supaya tidak melewati tepi layar */
   .hero-title{font-size:clamp(2.2rem,12.5vw,3.2rem);max-width:100%}
   .hero-title .accent{margin-left:0;text-shadow:3px 3px 0 #fff}
+  /* blob hero besar bikin judul tabrakan di layar kecil: sembunyikan/redam */
+  .hero-blob{opacity:.32;width:60vw;height:60vw;top:-8%;right:-14%}
+  .hero-blob.b2{display:none}
+  /* accent: di mobile bisa jatuh di atas blob — beri outline hitam supaya kebaca */
+  .hero-title .accent{
+    text-shadow:2px 2px 0 #000,3px 3px 0 #fff;
+    box-shadow:5px 5px 0 rgba(255,255,255,.95);
+  }
+  .kicker{text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .hero-title span:not(.accent){text-shadow:0 2px 8px rgba(0,0,0,.85)}
   .hero-band{display:none}
   .panel-deco{opacity:.5}
   .deco-circle{width:4rem;height:4rem;font-size:1.4rem;right:4%;bottom:4%}
