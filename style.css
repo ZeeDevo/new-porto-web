@@ -245,11 +245,14 @@ body::after{
 }
 .btn-ghost:hover{background:#fff;color:var(--black)}
 
-/* hero card — 3D WebGL (three.js): tali + kartu.glb, drag bebas seluruh layar.
-   Canvas full-viewport, fixed, pointer-events:none (drag ditangani listener window),
-   jadi tak ada "kotak" pembatas dan tali bisa masuk dari tepi atas layar. */
+/* hero card — 3D WebGL (three.js): tali + kartu.glb di dalam hero section.
+   Canvas dalam viewport hero, bukan fixed. Tali dan kartu tetap di hero, tak ikut scroll. */
 .card-stage{
-  position:fixed;inset:0;
+  position:absolute;
+  right: var(--content-right);
+  top: var(--content-left);
+  width:320px;
+  height:450px;
   z-index:40;
   pointer-events:none;
 }
@@ -874,10 +877,14 @@ body::after{
 /* ---------- RESPONSIVE ---------- */
 @media(max-width:900px){
   :root{--content-left:clamp(4.5rem,11vw,6rem);--content-right:clamp(1rem,4vw,2rem)}
-  /* mobile: kartu in-flow dalam hero (bukan fixed full-viewport) supaya tak menutupi teks */
+  /* mobile: kartu di dalam hero, sesuai skran */
   .card-stage{
-    position:relative;inset:auto;width:min(320px,86vw);height:62vh;min-height:420px;
-    margin:3rem auto 0;
+    position:absolute;
+    right: var(--content-right);
+    top: var(--content-left);
+    width:min(320px,86vw);
+    height:min(450px,62vh);
+    min-height:420px;
   }
   .card-canvas-wrap{position:absolute;inset:0}
   .panel.hero{overflow-x:clip}
