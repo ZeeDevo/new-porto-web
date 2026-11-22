@@ -15,6 +15,20 @@ if (canvas) init(canvas);
 
 function init(canvas) {
   const wrap = canvas.parentElement;
+  const cardStage = wrap.parentElement;
+  
+  // Observer: hide lanyard jika bukan di hero
+  const heroSection = document.getElementById('home');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        cardStage.style.display = 'block';
+      } else {
+        cardStage.style.display = 'none';
+      }
+    });
+  }, { threshold: 0.1 }); // ambil 10% visibility
+  observer.observe(heroSection);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -40,7 +54,7 @@ function init(canvas) {
 
   /* --- rantai joint (verlet 3D), semua world-space --- */
   const ANCHOR = new THREE.Vector3(0, 2.85, 0);      // pangkal tali; di-update di layout()
-  const COUNT = 9;                                   // anchor + j1..j8 (tali panjang)
+  const COUNT = 7;                                   // anchor + j1..j6 (tali lebih pendek)
   const REST = 0.22;                                 // panjang segmen
   const joints = [];
   for (let i = 0; i < COUNT; i++) {
@@ -55,6 +69,7 @@ function init(canvas) {
   /* inner: geser GLB (kini world-baked) supaya puncak clip jatuh di origin lokal */
   const inner = new THREE.Group();
   inner.position.set(0.1741, -1.1979, -0.4368);
+  inner.rotation.z = Math.PI; // rotasi 180° kartu
   cardGroup.add(inner);
   scene.add(cardGroup);
 
@@ -86,8 +101,9 @@ function init(canvas) {
     });
     photoTex.anisotropy = 16;
     photoTex.wrapS = photoTex.wrapT = THREE.RepeatWrapping;
-    photoTex.repeat.set(1, 1);
-    photoTex.offset.set(0, 0);
+    photoTex.repeat.set(1, -1);     // flip vertikal (Y inverted)
+    photoTex.offset.set(0, 1);       // offset compensasi flip
+    photoTex.needsUpdate = true;
     bandTex.wrapS = bandTex.wrapT = THREE.RepeatWrapping;
     bandTex.repeat.set(-4, 1);
     bandMat.map = bandTex;
