@@ -6,8 +6,8 @@
 <title>PHANTOM // PORTFOLIO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;900&family=Barlow+Condensed:wght@600;700;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;900&family=Barlow+Condensed:wght@600;700;800&family=Teko:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -18,15 +18,23 @@
     <p class="loader-txt">TAKE YOUR HEART</p>
   </div>
 
-  <!-- ========== SIDE NAV (vertical tabs ala P5X) ========== -->
-  <nav id="tabs">
-    <a href="#home"     class="tab active" data-i="01"><span>HOME</span></a>
-    <a href="#about"    class="tab" data-i="02"><span>ABOUT</span></a>
-    <a href="#skills"   class="tab" data-i="03"><span>SKILLS</span></a>
-    <a href="#works"    class="tab" data-i="04"><span>WORKS</span></a>
-    <a href="#visual"   class="tab" data-i="05"><span>VISUAL</span></a>
-    <a href="#contact"  class="tab" data-i="06"><span>CONTACT</span></a>
-  </nav>
+  <!-- ========== TOP NAV (P5X bar + mobile drawer) ========== -->
+  <header id="topbar">
+    <a href="#home" class="brand">PHANTOM<span>//</span>V2</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="tabs">
+      <span class="nav-toggle-txt">MENU</span>
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav id="tabs" aria-label="Navigasi utama">
+      <a href="#home"        class="tab active" data-i="01"><span>HOME</span></a>
+      <a href="#about"       class="tab" data-i="02"><span>ABOUT</span></a>
+      <a href="#skills"      class="tab" data-i="03"><span>SKILLS</span></a>
+      <a href="#works"       class="tab" data-i="04"><span>WORKS</span></a>
+      <a href="#visual"      class="tab" data-i="05"><span>VISUAL</span></a>
+      <a href="#experience"  class="tab" data-i="06"><span>EXPERIENCE</span></a>
+      <a href="#contact"     class="tab" data-i="07"><span>CONTACT</span></a>
+    </nav>
+  </header>
 
   <!-- ========== SLANT PROGRESS ========== -->
   <div id="progress"></div>
@@ -50,8 +58,9 @@
       <div class="hero-inner">
         <p class="kicker" data-rev>PERSONAL PORTFOLIO</p>
         <h1 class="hero-title">
-          <span data-rev>LOOKING FOR</span>
-          <span data-rev class="accent">SOMETHING TO BUILD ON</span>
+          <span class="accent" data-rev>DESIGN.</span>
+          <span data-rev>CODE.</span>
+          <span class="accent" data-rev>CREATE.</span>
         </h1>
         <div class="hero-role" data-rev>
           <span class="chip">MAHASISWA</span>
@@ -68,14 +77,43 @@
         </div>
       </div>
 
-      <div class="card-stage" id="cardStage">
-        <div class="card-canvas-wrap">
-          <canvas id="lanyardCanvas" aria-label="Kartu profil 3D, tarik untuk mengayun"></canvas>
-        </div>
-        <span class="card-fallback" aria-hidden="true">
+      <!-- Photocard terflip gaya P5X -->
+<div class="card-stage" id="cardStage">
+  <div class="card-wrap" role="button" tabindex="0" aria-label="Balik kartu profil" onclick="flipCard(this)">
+    <div class="card">
+      <div class="card-face card-face-front">
+        <div class="card-img">
           <img src="assets/me.jpeg" alt="Foto profil">
-        </span>
+          <span class="card-hint">CLICK TO FLIP</span>
+        </div>
+        <span class="card-shine" aria-hidden="true"></span>
+        <div class="card-tag">FILE_01 · HAIRIL</div>
       </div>
+      <div class="card-face card-face-back">
+        <div class="card-foot">Hairil As Saputra</div>
+        <div class="card-tag">STATUS</div>
+        <div class="card-stats">
+          <li><span>KAMPUS</span><b>Univ. Cokroaminoto Palopo</b></li>
+          <li><span>UMUR</span><b>20 TAHUN</b></li>
+          <li><span>STATUS</span><b>OPEN TO WORK</b></li>
+        </div>
+        <div class="card-tag">SKILL RANK</div>
+        <div class="card-stats">
+          <li><span>HTML / CSS</span><b>S</b></li>
+          <li><span>JavaScript</span><b>S</b></li>
+          <li><span>React</span><b>A</b></li>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- tali lanyard P5X diletakkan di luar card-wrap, di dalam card-stage,
+       supaya tidak terpukau oleh 3D rendering context dari .card -->
+  <div class="card-strap" aria-hidden="true">
+    <div class="strip strip-1" aria-hidden="true"></div>
+    <div class="strip strip-2" aria-hidden="true"></div>
+    <div class="strip strip-3" aria-hidden="true"></div>
+  </div>
+</div>
     </section>
 
     <!-- ===== TICKER ===== -->
@@ -90,6 +128,8 @@
     <section id="about" class="panel">
       <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-circle" aria-hidden="true">ME</span>
+      <span class="chevron-bg" aria-hidden="true"></span>
+      <span class="chevron-bg v2" aria-hidden="true"></span>
       <header class="sec-head">
         <span class="sec-num">02</span>
         <span class="sec-bolt" aria-hidden="true"></span>
@@ -98,6 +138,10 @@
       </header>
       <div class="about-grid sec-body">
         <div class="dialogue-box sheet about-sheet" data-rev>
+          <div class="profile-img">
+            <img src="assets/me.jpeg" alt="Hairil As Saputra">
+            <span class="profile-tag">FILE_01</span>
+          </div>
           <div class="speaker">PHANTOM</div>
           <p>
             Hai! Aku Hairil As Saputra, mahasiswa Universitas Cokroaminoto Palopo.
@@ -125,6 +169,8 @@
     <section id="skills" class="panel">
       <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-type" aria-hidden="true">ABILITY</span>
+      <span class="chevron-bg" aria-hidden="true"></span>
+      <span class="chevron-bg v2" aria-hidden="true"></span>
       <header class="sec-head">
         <span class="sec-num">03</span>
         <span class="sec-bolt" aria-hidden="true"></span>
@@ -132,29 +178,71 @@
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
       <div class="skill-grid" id="skillGrid">
-        <div class="skill" data-rev>
-          <div class="skill-top"><span>HTML / CSS</span><b>95%</b></div>
-          <div class="bar"><i style="--w:95%"></i></div>
+        <div class="ability" data-rev>
+          <div class="ability-head">
+            <span class="ability-idx">01</span>
+            <span class="ability-rank">S</span>
+          </div>
+          <h3 class="ability-name">HTML / CSS</h3>
+          <p class="ability-desc">Semantic markup, modern layout (Grid/Flex), animations, responsive systems.</p>
+          <div class="ability-tags">
+            <span>Layout</span><span>Motion</span><span>Architecture</span>
+          </div>
         </div>
-        <div class="skill" data-rev>
-          <div class="skill-top"><span>JavaScript</span><b>90%</b></div>
-          <div class="bar"><i style="--w:90%"></i></div>
+        <div class="ability" data-rev>
+          <div class="ability-head">
+            <span class="ability-idx">02</span>
+            <span class="ability-rank">S</span>
+          </div>
+          <h3 class="ability-name">JavaScript</h3>
+          <p class="ability-desc">ES6+, async patterns, DOM mastery, vanilla-first philosophy.</p>
+          <div class="ability-tags">
+            <span>Core</span><span>Performance</span><span>Tooling</span>
+          </div>
         </div>
-        <div class="skill" data-rev>
-          <div class="skill-top"><span>React / Next</span><b>85%</b></div>
-          <div class="bar"><i style="--w:85%"></i></div>
+        <div class="ability" data-rev>
+          <div class="ability-head">
+            <span class="ability-idx">03</span>
+            <span class="ability-rank">A</span>
+          </div>
+          <h3 class="ability-name">React / Next.js</h3>
+          <p class="ability-desc">Component design, SSR/SSG, app router, state management.</p>
+          <div class="ability-tags">
+            <span>Frontend</span><span>Fullstack</span><span>SEO</span>
+          </div>
         </div>
-        <div class="skill" data-rev>
-          <div class="skill-top"><span>UI / UX Design</span><b>80%</b></div>
-          <div class="bar"><i style="--w:80%"></i></div>
+        <div class="ability" data-rev>
+          <div class="ability-head">
+            <span class="ability-idx">04</span>
+            <span class="ability-rank">A</span>
+          </div>
+          <h3 class="ability-name">UI / UX Design</h3>
+          <p class="ability-desc">Visual systems, interaction design, prototyping, design tokens.</p>
+          <div class="ability-tags">
+            <span>Figma</span><span>Design Systems</span><span>Branding</span>
+          </div>
         </div>
-        <div class="skill" data-rev>
-          <div class="skill-top"><span>Node / API</span><b>78%</b></div>
-          <div class="bar"><i style="--w:78%"></i></div>
+        <div class="ability" data-rev>
+          <div class="ability-head">
+            <span class="ability-idx">05</span>
+            <span class="ability-rank">B</span>
+          </div>
+          <h3 class="ability-name">Node / API</h3>
+          <p class="ability-desc">REST, serverless, database design, auth patterns.</p>
+          <div class="ability-tags">
+            <span>Backend</span><span>Database</span><span>Auth</span>
+          </div>
         </div>
-        <div class="skill" data-rev>
-          <div class="skill-top"><span>Git / DevOps</span><b>72%</b></div>
-          <div class="bar"><i style="--w:72%"></i></div>
+        <div class="ability" data-rev>
+          <div class="ability-head">
+            <span class="ability-idx">06</span>
+            <span class="ability-rank">B</span>
+          </div>
+          <h3 class="ability-name">Git / DevOps</h3>
+          <p class="ability-desc">CI/CD, containerization, deployment pipelines, version control.</p>
+          <div class="ability-tags">
+            <span>GitHub Actions</span><span>Vercel</span><span>Docker</span>
+          </div>
         </div>
       </div>
     </section>
@@ -163,6 +251,8 @@
     <section id="works" class="panel">
       <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-cross" aria-hidden="true">///</span>
+      <span class="chevron-bg" aria-hidden="true"></span>
+      <span class="chevron-bg v2" aria-hidden="true"></span>
       <header class="sec-head">
         <span class="sec-num">04</span>
         <span class="sec-bolt" aria-hidden="true"></span>
@@ -170,23 +260,41 @@
         <span class="sec-rule" aria-hidden="true"></span>
       </header>
       <div class="work-grid">
-        <a class="work" data-rev href="https://zeedevo.github.io/PartTime/" target="_blank" rel="noopener">
-          <div class="work-thumb"><img src="assets/works/parttime.png" alt="Pencari Part Time — prototipe responsif" loading="lazy"><span>01</span></div>
-          <h3>Pencari Part Time</h3>
-          <p>Aplikasi pencari kerja part-time untuk mahasiswa: cari lowongan, kategori, dan lamar langsung dari ponsel.</p>
-          <div class="work-tags"><span>Prototipe</span><span>Mobile</span><span>UI/UX</span></div>
+        <a class="work work-tall" data-rev href="https://zeedevo.github.io/PartTime/" target="_blank" rel="noopener">
+          <div class="work-thumb">
+            <img src="assets/works/parttime.png" alt="Pencari Part Time — prototipe responsif" loading="lazy">
+            <span class="work-num">01</span>
+            <span class="work-cat">PROTOTYPE / MOBILE</span>
+          </div>
+          <div class="work-body">
+            <h3>Pencari Part Time</h3>
+            <p>Aplikasi pencari kerja part-time untuk mahasiswa: cari lowongan, kategori, dan lamar langsung dari ponsel.</p>
+            <div class="work-tags"><span>Prototipe</span><span>Mobile</span><span>UI/UX</span></div>
+          </div>
         </a>
         <a class="work" data-rev href="https://zeedevo.github.io/Pencari-kost/" target="_blank" rel="noopener">
-          <div class="work-thumb"><img src="assets/works/kost.png" alt="KostPutri — pencari kost aesthetic" loading="lazy"><span>02</span></div>
-          <h3>KostPutri</h3>
-          <p>Platform pencari kost aesthetic: siswa cari kamar, pemilik kelola properti lewat dashboard owner.</p>
-          <div class="work-tags"><span>Web</span><span>Marketplace</span><span>Multi-role</span></div>
+          <div class="work-thumb">
+            <img src="assets/works/kost.png" alt="KostPutri — pencari kost aesthetic" loading="lazy">
+            <span class="work-num">02</span>
+            <span class="work-cat">WEB / MARKETPLACE</span>
+          </div>
+          <div class="work-body">
+            <h3>KostPutri</h3>
+            <p>Platform pencari kost aesthetic: siswa cari kamar, pemilik kelola properti lewat dashboard owner.</p>
+            <div class="work-tags"><span>Web</span><span>Marketplace</span><span>Multi-role</span></div>
+          </div>
         </a>
-        <a class="work" data-rev href="https://erp-sederhana-gilt.vercel.app/" target="_blank" rel="noopener">
-          <div class="work-thumb"><img src="assets/works/erp.png" alt="WoodCraft ERP — sistem manufaktur furniture" loading="lazy"><span>03</span></div>
-          <h3>WoodCraft ERP</h3>
-          <p>Sistem ERP manufaktur furniture: peran pemilik, admin, gudang, penjualan, dan keuangan dalam satu alur.</p>
-          <div class="work-tags"><span>ERP</span><span>Dashboard</span><span>Multi-role</span></div>
+        <a class="work work-wide" data-rev href="https://erp-sederhana-gilt.vercel.app/" target="_blank" rel="noopener">
+          <div class="work-thumb">
+            <img src="assets/works/erp.png" alt="WoodCraft ERP — sistem manufaktur furniture" loading="lazy">
+            <span class="work-num">03</span>
+            <span class="work-cat">ERP / ENTERPRISE</span>
+          </div>
+          <div class="work-body">
+            <h3>WoodCraft ERP</h3>
+            <p>Sistem ERP manufaktur furniture: peran pemilik, admin, gudang, penjualan, dan keuangan dalam satu alur.</p>
+            <div class="work-tags"><span>ERP</span><span>Dashboard</span><span>Multi-role</span></div>
+          </div>
         </a>
       </div>
     </section>
@@ -195,6 +303,8 @@
     <section id="visual" class="panel">
       <span class="blob blob-sec" aria-hidden="true"></span>
       <span class="panel-deco deco-type" aria-hidden="true">VISUAL</span>
+      <span class="chevron-bg" aria-hidden="true"></span>
+      <span class="chevron-bg v2" aria-hidden="true"></span>
       <header class="sec-head">
         <span class="sec-num">05</span>
         <span class="sec-bolt" aria-hidden="true"></span>
@@ -227,12 +337,112 @@
       </div>
     </section>
 
+    <!-- ===== EXPERIENCE / EDUCATION ===== -->
+    <section id="experience" class="panel">
+      <span class="blob blob-sec" aria-hidden="true"></span>
+      <span class="panel-deco deco-cross" aria-hidden="true">///</span>
+      <span class="chevron-bg" aria-hidden="true"></span>
+      <span class="chevron-bg v2" aria-hidden="true"></span>
+      <header class="sec-head">
+        <span class="sec-num">06</span>
+        <span class="sec-bolt" aria-hidden="true"></span>
+        <h2>EXPERIENCE</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+      </header>
+      <div class="timeline sec-body" id="timeline" data-rev>
+        <article class="timeline-item">
+          <div class="timeline-marker">
+            <span class="tl-year">2025</span>
+            <span class="tl-dot" aria-hidden="true"></span>
+          </div>
+          <div class="timeline-card sheet">
+            <div class="tl-head">
+              <span class="tl-tag">PROYEK</span>
+              <h3>FULL-STACK MINI PROJECTS</h3>
+            </div>
+            <p>Aktif membuat beberapa proyek kecil Full-Stack — mengeksplorasi arsitektur frontend–backend, API, dan manajemen basis data.</p>
+            <ul class="tl-stack"><li>Full-Stack</li><li>REST API</li><li>Database</li><li>Web App</li></ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-marker">
+            <span class="tl-year">2024</span>
+            <span class="tl-dot" aria-hidden="true"></span>
+          </div>
+          <div class="timeline-card sheet">
+            <div class="tl-head">
+              <span class="tl-tag">PENDIDIKAN</span>
+              <h3>UNIV. COKROAMINOTO PALOPO</h3>
+            </div>
+            <p>S1 - Informatika — Fokus pengembangan web, basis data, desain UI/UX, Frontend &amp; Backend.</p>
+            <ul class="tl-stack"><li>Web Dev</li><li>Database</li><li>UI/UX</li><li>Frontend &amp; Backend</li></ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-marker">
+            <span class="tl-year">2024</span>
+            <span class="tl-dot" aria-hidden="true"></span>
+          </div>
+          <div class="timeline-card sheet">
+            <div class="tl-head">
+              <span class="tl-tag">LOMBA</span>
+              <h3>LKS SMK TINGKAT PROVINSI — MAKASSAR</h3>
+            </div>
+            <p>Mengikuti kegiatan Lomba Kompetensi Siswa (LKS) SMK tingkat provinsi di Makassar pada 05–10 Mei 2024.</p>
+            <ul class="tl-stack"><li>05–10 Mei 2024</li><li>Makassar</li><li>LKS SMK</li><li>Provinsi</li></ul>
+            <div class="exp-gal-wrap">
+              <div class="exp-gal-head">
+                <span class="exp-gal-label">GALERI KEGIATAN</span>
+                <span class="exp-gal-hint">KLIK FOTO UNTUK PERBESAR</span>
+              </div>
+              <div class="exp-gallery" id="expGallery">
+                <button type="button" class="exp-shot" data-poster="assets/exp/1.jpeg"
+                        data-title="LKS SMK Provinsi 2024 — Dokumentasi 01"
+                        data-tag="Lomba · LKS SMK"
+                        data-desc="Dokumentasi kegiatan LKS SMK tingkat provinsi di Makassar (05–10 Mei 2024)."
+                        data-year="2024">
+                  <img src="assets/exp/1.jpeg" alt="Dokumentasi LKS SMK 2024 1" loading="lazy">
+                  <span>01</span>
+                </button>
+                <button type="button" class="exp-shot" data-poster="assets/exp/2.jpeg"
+                        data-title="LKS SMK Provinsi 2024 — Dokumentasi 02"
+                        data-tag="Lomba · LKS SMK"
+                        data-desc="Dokumentasi kegiatan LKS SMK tingkat provinsi di Makassar (05–10 Mei 2024)."
+                        data-year="2024">
+                  <img src="assets/exp/2.jpeg" alt="Dokumentasi LKS SMK 2024 2" loading="lazy">
+                  <span>02</span>
+                </button>
+                <button type="button" class="exp-shot" data-poster="assets/exp/3.jpeg"
+                        data-title="LKS SMK Provinsi 2024 — Dokumentasi 03"
+                        data-tag="Lomba · LKS SMK"
+                        data-desc="Dokumentasi kegiatan LKS SMK tingkat provinsi di Makassar (05–10 Mei 2024)."
+                        data-year="2024">
+                  <img src="assets/exp/3.jpeg" alt="Dokumentasi LKS SMK 2024 3" loading="lazy">
+                  <span>03</span>
+                </button>
+                <button type="button" class="exp-shot" data-poster="assets/exp/4.jpeg"
+                        data-title="LKS SMK Provinsi 2024 — Dokumentasi 04"
+                        data-tag="Lomba · LKS SMK"
+                        data-desc="Dokumentasi kegiatan LKS SMK tingkat provinsi di Makassar (05–10 Mei 2024)."
+                        data-year="2024">
+                  <img src="assets/exp/4.jpeg" alt="Dokumentasi LKS SMK 2024 4" loading="lazy">
+                  <span>04</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- ===== CONTACT ===== -->
     <section id="contact" class="panel">
       <span class="blob blob-sec" aria-hidden="true"></span>
-      <span class="panel-deco deco-circle" aria-hidden="true">05</span>
+      <span class="panel-deco deco-circle" aria-hidden="true">07</span>
+      <span class="chevron-bg" aria-hidden="true"></span>
+      <span class="chevron-bg v2" aria-hidden="true"></span>
       <header class="sec-head">
-        <span class="sec-num">06</span>
+        <span class="sec-num">07</span>
         <span class="sec-bolt" aria-hidden="true"></span>
         <h2>CONTACT</h2>
         <span class="sec-rule" aria-hidden="true"></span>
@@ -282,20 +492,11 @@
           <li><span>KATEGORI</span><b id="pvCat">VISUAL</b></li>
         </ul>
         <a class="btn btn-red pv-cta" id="pvOpen" href="#" target="_blank" rel="noopener">BUKA GAMBAR</a>
+        <span class="pv-deco" aria-hidden="true">05</span>
       </div>
-      <span class="pv-deco" aria-hidden="true">05</span>
     </div>
   </div>
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.157.0/examples/jsm/"
-    }
-  }
-  </script>
-  <script src="script.js"></script>
-  <script type="module" src="lanyard3d.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
